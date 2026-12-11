@@ -1,348 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>マンジャロ料金表（2026年12月3日改定）</title>
-  <style>
-    :root{
-      --bg:#f7f8fc;
-      --card:#ffffff;
-      --text:#1f2937;
-      --sub:#6b7280;
-      --line:#e5e7eb;
-      --accent:#06c755;
-      --accent2:#2563eb;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>マンジャロ・ゼップバウンド料金表（2026年12月12日改訂）</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f7f8fc;
+    color: #1f2937;
+    font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  }
+  main { max-width: 1080px; margin: auto; padding: 24px clamp(14px, 3vw, 32px) 48px; }
+  .hero { padding: 24px; background: #e8f7ed; border: 1px solid #c7e9d3; border-radius: 18px; }
+  .hero p { margin: 0; }
+  .hero .page-link { margin-top: 12px; }
+  .clinic { color: #16623b; font-weight: 700; }
+  h1 { margin: 8px 0; font-size: clamp(1.5rem, 3.8vw, 2rem); line-height: 1.35; }
+  h1 span { display: inline-block; font-size: .67em; }
+  h2, h3 { margin: 0 0 12px; line-height: 1.35; }
+  h2 { font-size: clamp(1.4rem, 3.1vw, 1.8rem); }
+  h3 { font-size: 1.15rem; }
+  .drug-name { font-size: 1.25em; }
+  .comparison { display: grid; gap: 16px; margin-top: 16px; }
+  .product { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  .product-header, .dose { background: #fff; border: 1px solid #dce5df; border-radius: 16px; padding: clamp(14px, 2.4vw, 24px); }
+  .product-header { border-top: 4px solid #268251; }
+  .campaign { margin-bottom: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  a { color: #145b39; }
+  .btn { display: inline-block; padding: 8px 12px; background: #f0f8f3; border: 1px solid #d5e9dc; border-radius: 9px; font-size: .9rem; font-weight: 700; }
+  figure { display: grid; justify-items: center; margin: 0 0 12px; }
+  figure img { display: block; width: 100%; height: auto; max-width: 310px; aspect-ratio: 4/3; object-fit: contain; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 4px; border-bottom: 1px solid #e5ebe7; }
+  th { text-align: left; font-weight: 500; }
+  thead th { font-size: .875rem; color: #4b5563; }
+  th:last-child, td { text-align: right; }
+  td { font-weight: 750; white-space: nowrap; }
+  tr:last-child > * { border-bottom: 0; }
+  thead tr:last-child > * { border-bottom: 1px solid #dce5df; }
+  .dose { display: flex; flex-direction: column; }
+  .dose table { margin-top: auto; }
+  .note { margin: 18px 0 0; color: #4b5563; font-size: .9rem; }
+  @media (min-width: 700px) {
+    .comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @supports (grid-template-rows: subgrid) {
+      .product { grid-row: span 5; grid-template-rows: subgrid; }
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
-      background:var(--bg);
-      color:var(--text);
-      line-height:1.6;
-    }
-    .wrap{
-      max-width:760px;
-      margin:0 auto;
-      padding:20px 14px 40px;
-    }
-    .hero{
-      background:linear-gradient(135deg,#06c755 0%,#2fd56f 100%);
-      color:#fff;
-      border-radius:18px;
-      padding:22px 18px;
-      box-shadow:0 12px 28px rgba(6,199,85,.18);
-      margin-bottom:16px;
-    }
-    .badge{
-      display:inline-block;
-      background:rgba(255,255,255,.18);
-      padding:6px 10px;
-      border-radius:999px;
-      font-size:12px;
-      font-weight:700;
-      margin-bottom:10px;
-    }
-    h1{
-      margin:0 0 8px;
-      font-size:28px;
-      line-height:1.3;
-    }
-    .hero p{
-      margin:0;
-      font-size:14px;
-      opacity:.96;
-    }
-    .campaign{
-      margin:0 0 10px;
-      padding:12px 14px;
-      background:rgba(255,255,255,.18);
-      border:1px solid rgba(255,255,255,.35);
-      border-radius:12px;
-      font-size:15px;
-      font-weight:800;
-      line-height:1.7;
-    }
-    .actions{
-      display:grid;
-      gap:18px;
-    }
-    .section{
-      margin-top:20px;
-    }
-    .section h2{
-      margin:0 0 12px;
-      font-size:22px;
-    }
-    .grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:14px;
-    }
-    .card{
-      background:var(--card);
-      border-radius:18px;
-      padding:18px;
-      box-shadow:0 8px 24px rgba(16,24,40,.06);
-      border:1px solid #edf1f5;
-    }
-    .title{
-      font-size:20px;
-      font-weight:800;
-      margin-bottom:8px;
-    }
-    .desc{
-      font-size:14px;
-      color:var(--sub);
-      margin-bottom:10px;
-    }
-    .price{
-      font-size:28px;
-      font-weight:900;
-      margin-bottom:6px;
-    }
-    .tax{
-      font-size:13px;
-      color:var(--sub);
-      margin-bottom:14px;
-    }
-    .btn{
-      display:block;
-      width:100%;
-      text-align:center;
-      text-decoration:none;
-      border:none;
-      border-radius:14px;
-      padding:16px 18px;
-      font-size:16px;
-      font-weight:800;
-      cursor:pointer;
-      background:var(--accent);
-      color:#fff;
-      box-shadow:0 10px 20px rgba(6,199,85,.22);
-    }
-    .product-photo{margin:0 0 16px;text-align:center}
-    .product-photo img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:12px;background:#f4f5f7}
-    .product-photo figcaption{margin-top:5px;color:var(--sub);font-size:11px}
-    .product-photo figcaption a{color:inherit}
-    .note{
-      margin-top:18px;
-      background:#fff;
-      border:1px solid #edf1f5;
-      border-radius:14px;
-      padding:14px;
-      color:var(--sub);
-      font-size:13px;
-    }
-    @media (max-width: 640px){
-      .grid{grid-template-columns:1fr;}
-      h1{font-size:24px;}
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <div class="badge">料金一覧</div>
-      <h1>マンジャロ料金表（2026年12月3日改定）</h1>
-    <p>昨今の諸事情を踏まえ、2026年12月3日付でマンジャロの処方料金を改定いたしました。</p>
-      <div class="campaign">ただいま、マンジャロを¥45,000（税込）以上処方・購入された方に、幹細胞上清液成分配合美容液<a href="https://full-eternity.com">FULL ETERNITY</a>1本を進呈いたします</div>
-      <p>税込・送料込みの料金です。</p>
-      <p><a href="https://ge-ginza.clinic/">グランエタニティ銀座クリニック公式サイト</a></p>
-    </div>
-<div class="actions">
-<a class="btn primary" href="https://extl2.github.io/mounjaro_flow/purchase_mounjaro.html">再診の方で処方・購入ページをご覧になる方はこちらへ</a>
+<main>
+  <header class="hero">
+    <p class="clinic"><a href="https://ge-ginza.clinic/">グランエタニティ銀座クリニック</a></p>
+    <h1>マンジャロ・ゼップバウンド料金表 <span>（2026年12月12日改訂）</span></h1>
+    <p>税込・送料無料・診察料無料</p>
+    <p class="page-link"><a class="btn" href="purchase_mounjaro.html">購入・相談ページへ</a></p>
+  </header>
+  <div class="comparison">
+
+    <section id="mounjaro" class="product" aria-labelledby="mounjaro-heading">
+      <header class="product-header">
+        <h2 id="mounjaro-heading">マンジャロ料金表</h2>
+        <div class="campaign">マンジャロのお支払い額¥50,000（税込）ごとに、幹細胞上清液成分配合美容液 <a href="https://full-eternity.com">FULL ETERNITY</a> を1本進呈いたします。</div>
+        <div class="actions">
+<a class="btn primary" href="https://extl2.github.io/mounjaro_flow/purchase_mounjaro.html">処方・ご注文の受付状況を確認する</a>
 <a class="btn secondary" href="https://ge-ginza.clinic/reservation/">初診の方はこちらへ</a>
 </div>
-    <div class="section">
-      <p>マンジャロは週1回の注射で食欲を抑え、体重減少をサポートするGLP-1受容体作動薬です。</p>
-      <h2>マンジャロ 2.5mg</h2>
-      <figure class="product-photo"><img src="mounjaro-25mg-ateos.png" alt="マンジャロ皮下注2.5mgアテオスの箱と注射器" width="1000" height="562" loading="lazy"><figcaption>製品画像：<a href="https://www.tanabe-pharma.com/ja/news/MTPC230418.html" target="_blank" rel="noopener noreferrer">田辺ファーマ株式会社・日本イーライリリー株式会社の製品発表</a></figcaption></figure>
-      <div class="grid">
-        <div class="card">
-          <div class="title">0.5ヶ月分（2本）</div>
-          <div class="desc">マンジャロ 2.5mg</div>
-          <div class="price">¥7,500</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">1ヶ月分（4本）</div>
-          <div class="desc">マンジャロ 2.5mg</div>
-          <div class="price">¥9,878</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">2ヶ月分（8本）</div>
-          <div class="desc">マンジャロ 2.5mg</div>
-          <div class="price">¥18,810</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">3ヶ月分（12本）</div>
-          <div class="desc">マンジャロ 2.5mg</div>
-          <div class="price">¥27,500</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">4ヶ月分（16本）</div>
-          <div class="desc">マンジャロ 2.5mg</div>
-          <div class="price">¥36,960</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-      </div>
-    </div>
+      </header>
 
-    <div class="section">
-      <h2>マンジャロ 5mg</h2>
-      <figure class="product-photo"><img src="mounjaro-5mg-ateos.png" alt="マンジャロ皮下注5mgアテオスの箱と注射器" width="1000" height="562" loading="lazy"><figcaption>製品画像：<a href="https://www.tanabe-pharma.com/ja/news/MTPC230418.html" target="_blank" rel="noopener noreferrer">田辺ファーマ株式会社・日本イーライリリー株式会社の製品発表</a></figcaption></figure>
-      <div class="grid">
-        <div class="card">
-          <div class="title">0.5ヶ月分（2本）</div>
-          <div class="desc">マンジャロ 5mg</div>
-          <div class="price">¥11,400</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">1ヶ月分（4本）</div>
-          <div class="desc">マンジャロ 5mg</div>
-          <div class="price">¥17,980</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">2ヶ月分（8本）</div>
-          <div class="desc">マンジャロ 5mg</div>
-          <div class="price">¥34,640</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">3ヶ月分（12本）</div>
-          <div class="desc">マンジャロ 5mg</div>
-          <div class="price">¥51,700</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">4ヶ月分（16本）</div>
-          <div class="desc">マンジャロ 5mg</div>
-          <div class="price">¥69,080</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-      </div>
-    </div>
+      <section class="dose" aria-label="マンジャロ 2.5mg">
+        <h3><span class="drug-name">マンジャロ</span> 2.5mg</h3>
+        <figure class="product-photo"><img src="mounjaro-25mg-ateos.png" alt="マンジャロ皮下注2.5mgアテオスの箱と注射器" width="1000" height="562" loading="lazy"></figure>
+        <table aria-label="マンジャロ 2.5mgの料金">
+          <thead><tr><th scope="col">本数</th><th scope="col">料金</th></tr></thead>
+          <tbody><tr><th scope="row">0.5ヶ月分（2本）</th><td>¥7,500</td></tr><tr><th scope="row">1ヶ月分（4本）</th><td>¥11,800</td></tr><tr><th scope="row">2ヶ月分（8本）</th><td>¥22,600</td></tr><tr><th scope="row">3ヶ月分（12本）</th><td>¥33,500</td></tr><tr><th scope="row">4ヶ月分（16本）</th><td>¥44,600</td></tr></tbody>
+        </table>
+      </section>
+      <section class="dose" aria-label="マンジャロ 5mg">
+        <h3><span class="drug-name">マンジャロ</span> 5mg</h3>
+        <figure class="product-photo"><img src="mounjaro-5mg-ateos.png" alt="マンジャロ皮下注5mgアテオスの箱と注射器" width="1000" height="562" loading="lazy"></figure>
+        <table aria-label="マンジャロ 5mgの料金">
+          <thead><tr><th scope="col">本数</th><th scope="col">料金</th></tr></thead>
+          <tbody><tr><th scope="row">0.5ヶ月分（2本）</th><td>¥11,400</td></tr><tr><th scope="row">1ヶ月分（4本）</th><td>¥18,900</td></tr><tr><th scope="row">2ヶ月分（8本）</th><td>¥35,400</td></tr><tr><th scope="row">3ヶ月分（12本）</th><td>¥52,000</td></tr><tr><th scope="row">4ヶ月分（16本）</th><td>¥68,200</td></tr></tbody>
+        </table>
+      </section>
+      <section class="dose" aria-label="マンジャロ 7.5mg">
+        <h3><span class="drug-name">マンジャロ</span> 7.5mg</h3>
+        <figure class="product-photo"><img src="mounjaro-75mg-ateos.png" alt="マンジャロ皮下注7.5mgアテオスの箱と注射器" width="1000" height="562" loading="lazy"></figure>
+        <table aria-label="マンジャロ 7.5mgの料金">
+          <thead><tr><th scope="col">本数</th><th scope="col">料金</th></tr></thead>
+          <tbody><tr><th scope="row">0.5ヶ月分（2本）</th><td>¥16,700</td></tr><tr><th scope="row">1ヶ月分（4本）</th><td>¥28,100</td></tr><tr><th scope="row">2ヶ月分（8本）</th><td>¥54,500</td></tr><tr><th scope="row">3ヶ月分（12本）</th><td>¥81,000</td></tr><tr><th scope="row">4ヶ月分（16本）</th><td>¥107,000</td></tr></tbody>
+        </table>
+      </section>
+      <section class="dose" aria-label="マンジャロ 10mg">
+        <h3><span class="drug-name">マンジャロ</span> 10mg</h3>
+        <figure class="product-photo"><img src="mounjaro-10mg-ateos.png" alt="マンジャロ皮下注10mgアテオスの箱と注射器" width="1000" height="562" loading="lazy"></figure>
+        <table aria-label="マンジャロ 10mgの料金">
+          <thead><tr><th scope="col">本数</th><th scope="col">料金</th></tr></thead>
+          <tbody><tr><th scope="row">0.5ヶ月分（2本）</th><td>¥21,600</td></tr><tr><th scope="row">1ヶ月分（4本）</th><td>¥37,400</td></tr><tr><th scope="row">2ヶ月分（8本）</th><td>¥71,900</td></tr><tr><th scope="row">3ヶ月分（12本）</th><td>¥106,000</td></tr><tr><th scope="row">4ヶ月分（16本）</th><td>¥140,300</td></tr></tbody>
+        </table>
+      </section>
+    </section>
+    <section id="zepbound" class="product" aria-labelledby="zepbound-heading">
+      <header class="product-header">
+        <h2 id="zepbound-heading">ゼップバウンド料金表</h2>
+        <div class="campaign">ゼップバウンドのお支払い額¥100,000（税込）ごとに、幹細胞上清液成分配合美容液 <a href="https://full-eternity.com">FULL ETERNITY</a> を1本進呈いたします。</div>
+        <div class="actions">
+<a class="btn primary" href="https://extl2.github.io/mounjaro_flow/purchase_mounjaro.html">処方・ご注文の受付状況を確認する</a>
+<a class="btn secondary" href="https://ge-ginza.clinic/reservation/">初診の方はこちらへ</a>
+</div>
+      </header>
 
-    <div class="section">
-      <h2>マンジャロ 7.5mg</h2>
-      <figure class="product-photo"><img src="mounjaro-75mg-ateos.png" alt="マンジャロ皮下注7.5mgアテオスの箱と注射器" width="1000" height="562" loading="lazy"><figcaption>製品画像：<a href="https://www.tanabe-pharma.com/ja/news/MTPC230612.html" target="_blank" rel="noopener noreferrer">田辺ファーマ株式会社・日本イーライリリー株式会社の製品発表</a></figcaption></figure>
-      <div class="grid">
-        <div class="card">
-          <div class="title">0.5ヶ月分（2本）</div>
-          <div class="desc">マンジャロ 7.5mg</div>
-          <div class="price">¥16,700</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">1ヶ月分（4本）</div>
-          <div class="desc">マンジャロ 7.5mg</div>
-          <div class="price">¥25,080</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">2ヶ月分（8本）</div>
-          <div class="desc">マンジャロ 7.5mg</div>
-          <div class="price">¥50,050</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">3ヶ月分（12本）</div>
-          <div class="desc">マンジャロ 7.5mg</div>
-          <div class="price">¥75,130</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">4ヶ月分（16本）</div>
-          <div class="desc">マンジャロ 7.5mg</div>
-          <div class="price">¥100,100</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <h2>マンジャロ 10mg</h2>
-      <figure class="product-photo"><img src="mounjaro-10mg-ateos.png" alt="マンジャロ皮下注10mgアテオスの箱と注射器" width="1000" height="562" loading="lazy"><figcaption>製品画像：<a href="https://www.tanabe-pharma.com/ja/news/MTPC230612.html" target="_blank" rel="noopener noreferrer">田辺ファーマ株式会社・日本イーライリリー株式会社の製品発表</a></figcaption></figure>
-      <div class="grid">
-        <div class="card">
-          <div class="title">0.5ヶ月分（2本）</div>
-          <div class="desc">マンジャロ 10mg</div>
-          <div class="price">¥21,600</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">1ヶ月分（4本）</div>
-          <div class="desc">マンジャロ 10mg</div>
-          <div class="price">¥31,790</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">2ヶ月分（8本）</div>
-          <div class="desc">マンジャロ 10mg</div>
-          <div class="price">¥62,260</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">3ヶ月分（12本）</div>
-          <div class="desc">マンジャロ 10mg</div>
-          <div class="price">¥93,390</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-        <div class="card">
-          <div class="title">4ヶ月分（16本）</div>
-          <div class="desc">マンジャロ 10mg</div>
-          <div class="price">¥124,520</div>
-          <div class="tax">税込・送料込み</div>
-        </div>
-      </div>
-    </div>
-<div class="note">
-      <br>
-      <br>
-      ※ 診察結果により処方内容が変更となる場合があります。
-    </div>
+      <section class="dose" aria-label="ゼップバウンド 2.5mg">
+        <h3><span class="drug-name">ゼップバウンド</span> 2.5mg</h3>
+        <figure class="product-photo"><img src="zepbound-2.5mg.webp" alt="ゼップバウンド皮下注2.5mgアテオスの箱と注射器" width="2047" height="1535" loading="lazy"></figure>
+        <table aria-label="ゼップバウンド 2.5mgの料金">
+          <thead><tr><th scope="col">本数</th><th scope="col">料金</th></tr></thead>
+          <tbody><tr><th scope="row">0.5ヶ月分（2本）</th><td>¥11,000</td></tr><tr><th scope="row">1ヶ月分（4本）</th><td>¥17,980</td></tr><tr><th scope="row">2ヶ月分（8本）</th><td>¥35,800</td></tr><tr><th scope="row">3ヶ月分（12本）</th><td>¥53,150</td></tr><tr><th scope="row">4ヶ月分（16本）</th><td>¥70,800</td></tr></tbody>
+        </table>
+      </section>
+      <section class="dose" aria-label="ゼップバウンド 5mg">
+        <h3><span class="drug-name">ゼップバウンド</span> 5mg</h3>
+        <figure class="product-photo"><img src="zepbound-5mg.webp" alt="ゼップバウンド皮下注5mgアテオスの箱と注射器" width="2047" height="1535" loading="lazy"></figure>
+        <table aria-label="ゼップバウンド 5mgの料金">
+          <thead><tr><th scope="col">本数</th><th scope="col">料金</th></tr></thead>
+          <tbody><tr><th scope="row">0.5ヶ月分（2本）</th><td>¥19,200</td></tr><tr><th scope="row">1ヶ月分（4本）</th><td>¥32,500</td></tr><tr><th scope="row">2ヶ月分（8本）</th><td>¥62,680</td></tr><tr><th scope="row">3ヶ月分（12本）</th><td>¥93,100</td></tr><tr><th scope="row">4ヶ月分（16本）</th><td>¥123,900</td></tr></tbody>
+        </table>
+      </section>
+      <section class="dose" aria-label="ゼップバウンド 7.5mg">
+        <h3><span class="drug-name">ゼップバウンド</span> 7.5mg</h3>
+        <figure class="product-photo"><img src="zepbound-7.5mg.webp" alt="ゼップバウンド皮下注7.5mgアテオスの箱と注射器" width="2047" height="1535" loading="lazy"></figure>
+        <table aria-label="ゼップバウンド 7.5mgの料金">
+          <thead><tr><th scope="col">本数</th><th scope="col">料金</th></tr></thead>
+          <tbody><tr><th scope="row">0.5ヶ月分（2本）</th><td>¥24,800</td></tr><tr><th scope="row">1ヶ月分（4本）</th><td>¥42,600</td></tr><tr><th scope="row">2ヶ月分（8本）</th><td>¥84,800</td></tr><tr><th scope="row">3ヶ月分（12本）</th><td>¥125,900</td></tr><tr><th scope="row">4ヶ月分（16本）</th><td>¥167,600</td></tr></tbody>
+        </table>
+      </section>
+      <section class="dose" aria-label="ゼップバウンド 10mg">
+        <h3><span class="drug-name">ゼップバウンド</span> 10mg</h3>
+        <figure class="product-photo"><img src="zepbound-10mg.webp" alt="ゼップバウンド皮下注10mgアテオスの箱と注射器" width="2047" height="1535" loading="lazy"></figure>
+        <table aria-label="ゼップバウンド 10mgの料金">
+          <thead><tr><th scope="col">本数</th><th scope="col">料金</th></tr></thead>
+          <tbody><tr><th scope="row">0.5ヶ月分（2本）</th><td>¥28,900</td></tr><tr><th scope="row">1ヶ月分（4本）</th><td>¥49,980</td></tr><tr><th scope="row">2ヶ月分（8本）</th><td>¥99,500</td></tr><tr><th scope="row">3ヶ月分（12本）</th><td>¥147,700</td></tr><tr><th scope="row">4ヶ月分（16本）</th><td>¥196,700</td></tr></tbody>
+        </table>
+      </section>
+    </section>
   </div>
+  <p class="note">※ 診察結果により処方内容が変更となる場合があります。</p>
+</main>
 </body>
 </html>
-<h2>マンジャロについて詳しく知る</h2>
-<ul>
-<li><a href="mounjaro_price.html">マンジャロの値段</a></li>
-<li><a href="mounjaro_side_effects.html">マンジャロの副作用</a></li>
-<li><a href="mounjaro_online.html">マンジャロのオンライン診療</a></li>
-<li><a href="mounjaro_where_to_buy.html">マンジャロはどこで買える？</a></li>
-<li><a href="mounjaro_5mg.html">マンジャロ5mgとは？</a></li>
-<li><a href="mounjaro_25mg.html">マンジャロ2.5mgとは？</a></li>
-<li><a href="mounjaro_bmi.html">マンジャロとBMIの考え方</a></li>
-<li><a href="mounjaro_clinic_tokyo.html">東京でマンジャロを相談したい方へ</a></li>
-<li><a href="mounjaro_constipation.html">マンジャロで便秘になる？</a></li> 
-<li><a href="mounjaro_continue.html">マンジャロを継続するときの確認点</a></li>
-<li><a href="mounjaro_diet_online.html">医療ダイエットとオンライン診療</a></li>
-<li><a href="mounjaro_eligibility.html">マンジャロが向いているか相談したい</a></li>
-<li><a href="mounjaro_faq.html">マンジャロのよくある質問</a></li>
-<li><a href="mounjaro_first_time.html">マンジャロを初めて使う方へ</a></li>
-<li><a href="mounjaro_frequency.html">マンジャロは週何回？</a></li>
-<li><a href="mounjaro_glp1.html">マンジャロとGLP-1の違い</a></li>
-<li><a href="mounjaro_line_consult.html">LINEで相談できる？</a></li>
-<li><a href="mounjaro_missed_dose.html">マンジャロを打ち忘れたら？</a></li>
-<li><a href="mounjaro_nausea.html">マンジャロの吐き気はいつまで続く？</a></li>
-<li><a href="mounjaro_not_eligible.html">マンジャロを処方できない場合</a></li>
-<li><a href="mounjaro_online.html">マンジャロはオンライン診療で処方できる？</a></li>
-<li><a href="mounjaro_price_compare.html">マンジャロの料金比較で見るべき点</a></li>
-<li><a href="mounjaro_price.html">マンジャロの値段はいくら？</a></li>
-<li><a href="mounjaro_restart.html">マンジャロを再開したいとき</a></li>
-<li><a href="mounjaro_safety.html">マンジャロの安全性について</a></li>
-<li><a href="mounjaro_shipping.html">発送までどのくらい？</a></li>
-<li><a href="mounjaro_side_effect_support.html">副作用が不安な方へ</a></li>
-<li><a href="mounjaro_side_effects.html">マンジャロの副作用とは？</a></li>
-<li><a href="mounjaro_storage.html">マンジャロの保管方法</a></li>
-<li><a href="mounjaro_usage.html">マンジャロの使い方・打ち方</a></li>
-<li><a href="mounjaro_weight_loss.html">マンジャロでどのくらい体重が減る？</a></li>
-<li><a href="mounjaro_where_to_buy.html">マンジャロはどこで買える？</a></li>
-<li><a href="mounjaro_women.html">女性の方が確認したいポイント</a></li>
