@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>マンジャロ・ゼップバウンド料金表（2026年12月12日改訂）</title>
+<title>料金表（2026年12月12日改訂）</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -19,7 +19,6 @@
   .hero .page-link { margin-top: 12px; }
   .clinic { color: #16623b; font-weight: 700; }
   h1 { margin: 8px 0; font-size: clamp(1.5rem, 3.8vw, 2rem); line-height: 1.35; }
-  h1 span { display: inline-block; font-size: .67em; }
   h2, h3 { margin: 0 0 12px; line-height: 1.35; }
   h2 { font-size: clamp(1.4rem, 3.1vw, 1.8rem); }
   h3 { font-size: 1.15rem; }
@@ -44,9 +43,13 @@
   thead tr:last-child > * { border-bottom: 1px solid #dce5df; }
   .dose { display: flex; flex-direction: column; }
   .dose table { margin-top: auto; }
+  .additional-prices { display: grid; gap: 16px; margin-top: 16px; }
+  .additional-prices h3 { margin-bottom: 4px; }
+  .additional-prices p { margin: 0 0 12px; }
+  .travel-illustration img { aspect-ratio: 3/2; }
   .note { margin: 18px 0 0; color: #4b5563; font-size: .9rem; }
   @media (min-width: 700px) {
-    .comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .comparison, .additional-prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @supports (grid-template-rows: subgrid) {
       .product { grid-row: span 5; grid-template-rows: subgrid; }
     }
@@ -57,7 +60,7 @@
 <main>
   <header class="hero">
     <p class="clinic"><a href="https://ge-ginza.clinic/">グランエタニティ銀座クリニック</a></p>
-    <h1>マンジャロ・ゼップバウンド料金表 <span>（2026年12月12日改訂）</span></h1>
+    <h1>料金表（2026年12月12日改訂）</h1>
     <p>税込・送料無料・診察料無料</p>
     <p class="page-link"><a class="btn" href="purchase_mounjaro.html">購入・相談ページへ</a></p>
   </header>
@@ -148,6 +151,23 @@
           <tbody><tr><th scope="row">0.5ヶ月分（2本）</th><td>¥28,900</td></tr><tr><th scope="row">1ヶ月分（4本）</th><td>¥49,980</td></tr><tr><th scope="row">2ヶ月分（8本）</th><td>¥99,500</td></tr><tr><th scope="row">3ヶ月分（12本）</th><td>¥147,700</td></tr><tr><th scope="row">4ヶ月分（16本）</th><td>¥196,700</td></tr></tbody>
         </table>
       </section>
+    </section>
+  </div>
+  <div class="additional-prices">
+    <section class="dose" aria-labelledby="travel-document-heading">
+      <h2 id="travel-document-heading">海外渡航用の書類</h2>
+      <figure class="travel-illustration"><img src="english-prescription-illustration.webp" alt="英文処方箋、パスポート、旅行鞄のイラスト" width="840" height="560" loading="lazy"></figure>
+      <h3>英文処方箋（<span lang="en">English Prescription</span>）</h3>
+      <p>海外渡航時に携行する英文処方箋</p>
+      <p>1通 <strong>¥3,000（税込）</strong></p>
+    </section>
+    <section class="dose" aria-labelledby="other-medicines-heading">
+      <h2 id="other-medicines-heading">その他</h2>
+      <h3>その他のお薬</h3>
+      <p>お薬の取り扱いや料金については、公式LINEでご相談ください。</p>
+      <div class="actions">
+        <a class="btn" href="https://lin.ee/nSBG5aT">LINEで相談する</a>
+      </div>
     </section>
   </div>
   <p class="note">※ 診察結果により処方内容が変更となる場合があります。</p>
